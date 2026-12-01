@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadoras do dia a dia</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Calculadoras do dia a dia</h1>
+    <p>IMC, taxa metabólica basal e salário líquido em um só lugar.</p>
+  </header>
+
+  <main>
+    <nav class="abas" role="tablist" aria-label="Calculadoras">
+      <button role="tab" class="aba ativa" data-alvo="imc" aria-selected="true">IMC</button>
+      <button role="tab" class="aba" data-alvo="tmb" aria-selected="false">Taxa metabólica basal</button>
+      <button role="tab" class="aba" data-alvo="salario" aria-selected="false">Salário líquido</button>
+    </nav>
+
+    <!-- IMC -->
+    <section id="imc" class="painel ativo" role="tabpanel">
+      <h2>Índice de Massa Corporal</h2>
+      <form id="form-imc" novalidate>
+        <label>Peso (kg)
+          <input type="number" id="imc-peso" step="0.1" min="1" placeholder="70" required>
+        </label>
+        <label>Altura (cm)
+          <input type="number" id="imc-altura" step="1" min="1" placeholder="175" required>
+        </label>
+        <button type="submit">Calcular IMC</button>
+      </form>
+      <div class="resultado" id="res-imc" aria-live="polite"></div>
+    </section>
+
+    <!-- TMB -->
+    <section id="tmb" class="painel" role="tabpanel">
+      <h2>Taxa Metabólica Basal</h2>
+      <form id="form-tmb" novalidate>
+        <label>Sexo
+          <select id="tmb-sexo">
+            <option value="m">Masculino</option>
+            <option value="f">Feminino</option>
+          </select>
+        </label>
+        <label>Idade (anos)
+          <input type="number" id="tmb-idade" min="1" max="120" placeholder="25" required>
+        </label>
+        <label>Peso (kg)
+          <input type="number" id="tmb-peso" step="0.1" min="1" placeholder="70" required>
+        </label>
+        <label>Altura (cm)
+          <input type="number" id="tmb-altura" min="1" placeholder="175" required>
+        </label>
+        <label>Nível de atividade
+          <select id="tmb-atividade">
+            <option value="1.2">Sedentário</option>
+            <option value="1.375">Leve (1 a 3 dias por semana)</option>
+            <option value="1.55">Moderado (3 a 5 dias por semana)</option>
+            <option value="1.725">Intenso (6 a 7 dias por semana)</option>
+          </select>
+        </label>
+        <button type="submit">Calcular TMB</button>
+      </form>
+      <div class="resultado" id="res-tmb" aria-live="polite"></div>
+    </section>
+
+    <!-- Salário líquido -->
+    <section id="salario" class="painel" role="tabpanel">
+      <h2>Salário líquido (CLT)</h2>
+      <form id="form-salario" novalidate>
+        <label>Salário bruto mensal (R$)
+          <input type="number" id="sal-bruto" step="0.01" min="0" placeholder="4500" required>
+        </label>
+        <label>Número de dependentes
+          <input type="number" id="sal-dep" min="0" value="0">
+        </label>
+        <label>Outros descontos (R$)
+          <input type="number" id="sal-outros" step="0.01" min="0" value="0">
+        </label>
+        <button type="submit">Calcular salário líquido</button>
+      </form>
+      <div class="resultado" id="res-salario" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Os resultados são estimativas e não substituem orientação de um profissional de saúde ou de um contador.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
